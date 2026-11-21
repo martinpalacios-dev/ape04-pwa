@@ -1,5 +1,6 @@
 /* ============================================================
-   AutoGestión Ventas · identidad visual común de los 4 clientes
+   AutoGestión Ventas · identidad visual común de los 4 clientes (igual que Windows Forms:
+   tema claro, azul marino sólido, tarjetas blancas con borde fino y Segoe UI)
    Mobile-first: móvil (base) → tableta (≥ 720 px) → escritorio (≥ 1080 px) → ancho (≥ 1440 px)
    ============================================================ */
 
@@ -21,8 +22,8 @@
   --neutro-suave: #F3F4F6; --neutro-texto: #374151;
   --azul-suave: #DBEAFE; --azul-texto: #1E40AF;
 
-  --radio: 14px;
-  --radio-sm: 10px;
+  --radio: 10px;   /* tarjetas: mismo radio que Windows Forms */
+  --radio-sm: 4px; /* botones y campos: casi rectos, como los botones planos de Windows Forms */
   --sombra: 0 1px 2px rgb(16 24 40 / .06), 0 1px 3px rgb(16 24 40 / .08);
   --sombra-alta: 0 12px 32px rgb(16 24 40 / .16);
   --toque: 48px;               /* objetivo táctil (≥ 44 px) */
@@ -33,30 +34,9 @@
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
   --t-base: clamp(15px, 0.35vw + 14px, 17px);
   --duracion: 180ms;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0B1220;
-    --superficie: #111A2E;
-    --superficie-2: #16213A;
-    --texto: #E5E7EB;
-    --texto-2: #A3ACBC;
-    --borde: #24314F;
-    --borde-fuerte: #4B5A7A;
-    --primario: #3B5BDB;
-    --primario-osc: #2F4BC0;
-    --acento: #60A5FA;
-    --exito-suave: #0F2E1C; --exito-texto: #86EFAC;
-    --error-suave: #3A1414; --error-texto: #FCA5A5;
-    --adv-suave: #3A2A0B;   --adv-texto: #FCD34D;
-    --info-suave: #0B2A3C;  --info-texto: #7DD3FC;
-    --neutro-suave: #1F2A44; --neutro-texto: #CBD5E1;
-    --azul-suave: #1A2B57; --azul-texto: #BFDBFE;
-    --sombra: 0 1px 2px rgb(0 0 0 / .4);
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html {
@@ -127,7 +107,7 @@ code, pre { font-family: var(--mono); }
 .campo label { font-weight: 600; font-size: .95rem; }
 .campo-control {
   display: flex; align-items: stretch; min-height: var(--toque);
-  background: var(--superficie); border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-sm);
+  background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm);
   transition: border-color var(--duracion), box-shadow var(--duracion);
 }
 .campo-control:focus-within { border-color: var(--acento); box-shadow: 0 0 0 3px rgb(37 99 235 / .18); }
@@ -201,19 +181,19 @@ code, pre { font-family: var(--mono); }
 .login {
   min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1.25rem;
   padding: max(24px, env(safe-area-inset-top)) var(--sep) max(24px, env(safe-area-inset-bottom));
-  background: radial-gradient(1200px 600px at 10% -10%, rgb(37 99 235 / .18), transparent 60%), var(--fondo);
+  background: var(--fondo);
 }
 .login-marca { display: grid; justify-items: center; text-align: center; color: var(--texto); }
 .logo-grande {
   display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px;
-  background: linear-gradient(135deg, var(--acento), var(--primario)); color: #fff; box-shadow: var(--sombra-alta);
+  background: var(--primario); color: #fff; box-shadow: var(--sombra);
 }
 .logo-grande .icono { width: 34px; height: 34px; }
 .marca-nombre { font-size: 1.5rem; font-weight: 700; margin: .5rem 0 0; }
 .marca-lema { color: var(--texto-2); margin: 0; }
 .login-tarjeta {
   width: min(100%, 440px); background: var(--superficie); border: 1px solid var(--borde);
-  border-radius: 20px; padding: clamp(20px, 5vw, 36px); box-shadow: var(--sombra-alta);
+  border-radius: var(--radio); padding: clamp(20px, 5vw, 36px); box-shadow: var(--sombra);
 }
 .login-form h1 { margin-bottom: .2rem; }
 .login-form > .texto-secundario { margin-bottom: 1.2rem; }
@@ -227,7 +207,7 @@ code, pre { font-family: var(--mono); }
     background: var(--fondo);
   }
   .login:not(.login-modal) .login-marca {
-    background: linear-gradient(160deg, var(--primario) 0%, #102463 100%); color: #fff;
+    background: var(--primario); color: #fff;
     align-content: center; justify-items: start; text-align: left; padding: 0 clamp(40px, 5vw, 96px);
   }
   .login:not(.login-modal) .marca-nombre { font-size: clamp(2rem, 2.4vw, 3rem); }
@@ -325,7 +305,7 @@ code, pre { font-family: var(--mono); }
 .barra .buscador { flex: 1 1 240px; }
 .buscador {
   display: flex; align-items: center; gap: .5rem; min-height: var(--toque); padding: 0 .85rem;
-  background: var(--superficie); border: 1.5px solid var(--borde-fuerte); border-radius: var(--radio-sm); color: var(--texto-2);
+  background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm); color: var(--texto-2);
 }
 .buscador:focus-within { border-color: var(--acento); box-shadow: 0 0 0 3px rgb(37 99 235 / .18); }
 .buscador input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--texto); font: inherit; font-size: max(16px, 1rem); min-height: 44px; }
@@ -354,7 +334,6 @@ code, pre { font-family: var(--mono); }
 .tv-pie { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .4rem; flex-wrap: wrap; }
 .placa { font-family: var(--mono); font-weight: 700; letter-spacing: .04em; padding: .15rem .5rem; border: 1.5px solid var(--texto); border-radius: 6px; font-size: .9rem; }
 .tv-precio { font-weight: 700; font-size: 1.1rem; color: var(--primario); }
-@media (prefers-color-scheme: dark) { .tv-precio { color: var(--acento); } }
 .tv-id { font-size: .75rem; color: var(--texto-2); }
 
 .lista-compradores { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
@@ -385,7 +364,6 @@ code, pre { font-family: var(--mono); }
 .resumen-etiqueta { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); font-weight: 600; margin: 0; }
 .resumen-valor { font-weight: 700; font-size: 1.1rem; margin: .1rem 0; }
 .resumen-valor.grande { font-size: 1.6rem; color: var(--primario); }
-@media (prefers-color-scheme: dark) { .resumen-valor.grande { color: var(--acento); } }
 .resumen-sub { font-size: .85rem; color: var(--texto-2); margin: 0; }
 .evidencia-clave { font-size: .85rem; color: var(--adv-texto); background: var(--adv-suave); padding: .5rem .75rem; border-radius: 8px; word-break: break-all; }
 .vista-vender > .btn-evidencia, .paso-cuerpo > .btn-evidencia { width: 100%; margin-bottom: .5rem; }

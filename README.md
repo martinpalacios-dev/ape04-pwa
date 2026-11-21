@@ -123,7 +123,7 @@ Solo existe con ese parámetro:
 - **Tableta** (≥ 720 px): navegación en la cabecera y detalle de venta fijo a la derecha.
 - **Escritorio** (≥ 1080 px): resumen lateral fijo de la selección en el asistente.
 - **Login** (≥ 900 px): panel de marca a la izquierda, como en el cliente Windows Forms.
-- Modo oscuro automático (`prefers-color-scheme`) y animaciones reducidas (`prefers-reduced-motion`).
+- Misma identidad visual que el cliente Windows Forms: tema claro, azul marino sólido, tarjetas blancas con borde fino y Segoe UI. Respeta las animaciones reducidas (`prefers-reduced-motion`).
 - Verificado sin desplazamiento horizontal en 320, 360, 390, 768, 1280 y 1920 px.
 
 ## Heurísticas de Nielsen aplicadas
