@@ -12,6 +12,8 @@ import { duracion } from './lib/formato.js';
 import { iniciarPwa, pwa } from './pwa.js';
 
 const raiz = document.getElementById('app');
+// Con el modo evidencia se reserva espacio para su ícono (ver .con-evidencia en styles.css).
+if (app.evidencia) document.body.classList.add('con-evidencia');
 const RUTAS = {
   '#/vender': { titulo: 'Vender', ico: 'vender', vista: vistaVender },
   '#/ventas': { titulo: 'Mis ventas', ico: 'lista', vista: vistaMisVentas },

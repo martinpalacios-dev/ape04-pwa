@@ -469,10 +469,11 @@ code, pre { font-family: var(--mono); }
 .panel-evidencia summary {
   display: flex; align-items: center; gap: .5rem; padding: .5rem .9rem; cursor: pointer; font-weight: 700; color: var(--adv-texto); min-height: 44px; font-size: .9rem;
 }
-@media (max-width: 719px) {
-  .panel-evidencia:not([open]) summary span:last-child { display: none; } /* cerrado en móvil: solo el ícono */
-  .panel-evidencia:not([open]) summary { padding: .5rem .7rem; }
-}
+/* Cerrado, el panel es solo un ícono (su nombre está en title y aria-label) y se reserva su espacio:
+   así no tapa avisos ni el subtítulo de la vista en ningún ancho */
+.con-evidencia .banner, .con-evidencia .vista-cabecera { padding-right: 64px; }
+.panel-evidencia:not([open]) summary span:last-child { display: none; }
+.panel-evidencia:not([open]) summary { padding: .5rem .7rem; }
 .ev-cuerpo { padding: 0 1rem 1rem; }
 .ev-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
 .ev-tabla-contenedor { max-height: 38vh; overflow: auto; border: 1px solid var(--borde); border-radius: 8px; }
