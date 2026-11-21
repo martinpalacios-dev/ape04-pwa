@@ -215,6 +215,21 @@ function detenerSondeo() {
   }
 }
 
+/**
+ * Modo evidencia (P10): reenvía la venta ya registrada con la MISMA Idempotency-Key y el MISMO cuerpo.
+ * El servidor debe responder 200 con la venta existente, sin crear otra.
+ */
+async function reenviarMismaOperacion(venta, clave) {
+  if (e.enviando || !venta || !clave) return;
+  e.enviando = true;
+  pintar();
+  const r = await ventas.registrar(venta.vehiculoId, venta.compradorId, clave);
+  e.enviando = false;
+  interpretar(r, { clave, usarClaveAnterior: false });
+  pintar();
+  requestAnimationFrame(() => raiz?.querySelector('.resultado h2')?.focus());
+}
+
 async function consultarEstado(id, btn) {
   if (btn) botonCargando(btn, true, 'Consultando…');
   const r = await ventas.obtener(id);
@@ -439,7 +454,10 @@ function pintarResultado() {
         ? 'El reintento usó la misma clave: el servidor devolvió la venta existente y no creó otra.'
         : `El vehículo quedó VENDIDO. La notificación se envía al servicio de notificaciones.`;
       acciones = [boton('Nueva venta', { onClick: nuevaVenta }), boton('Ver mis ventas', { variante: 'secundario', onClick: () => { location.hash = '#/ventas'; } }),
-        venta ? boton('Consultar estado', { variante: 'secundario', ico: 'recargar', onClick: (ev) => consultarEstado(venta.id, ev.currentTarget) }) : null];
+        venta ? boton('Consultar estado', { variante: 'secundario', ico: 'recargar', onClick: (ev) => consultarEstado(venta.id, ev.currentTarget) }) : null,
+        app.evidencia && venta && r.clave
+          ? boton('Reenviar la misma operación (misma clave y cuerpo)', { variante: 'evidencia', ico: 'recargar', cargando: e.enviando, onClick: () => reenviarMismaOperacion(venta, r.clave) })
+          : null];
       break;
     case 'pendiente':
       tipo = 'advertencia'; ico = 'reloj';

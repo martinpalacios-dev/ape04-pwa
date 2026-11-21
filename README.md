@@ -11,7 +11,7 @@ Hecha con HTML, CSS y JavaScript puro (módulos ES), con Vite como servidor de d
 | P07 Login válido | Iniciar sesión con `usuario_operador` |
 | P08 Login inválido o JWT vencido | Contraseña errónea · o con `?evidencia=1`: «Invalidar el token en memoria» y navegar |
 | P09 Venta válida | Asistente: vehículo → comprador → «Confirmar venta» (HTTP 201) |
-| P10 Reintento con misma clave y cuerpo | Tras un corte o un 5xx: «Reintentar» (HTTP 200, sin duplicar) |
+| P10 Reintento con misma clave y cuerpo | Con `?evidencia=1`, tras una venta registrada: «Reenviar la misma operación» (HTTP 200, sin duplicar) · también «Reintentar» tras un corte o un 5xx |
 | P11 Misma clave con otro cuerpo | Con `?evidencia=1`: «Reutilizar la clave anterior con otro vehículo» (HTTP 409) |
 | P12 Vehículo no disponible | Vender un vehículo que otro canal vendió antes: «Venta rechazada» |
 | P13 Rol sin permiso | Iniciar sesión con `usuario_admin` o `usuario_consulta` y `?evidencia=1`: HTTP 403 |
@@ -112,6 +112,7 @@ La `Idempotency-Key` (UUID) se genera al llegar al resumen para ese par vehícul
 
 Solo existe con ese parámetro:
 - Panel «Actividad HTTP» con método, ruta, código, milisegundos e Idempotency-Key de cada petición, **sin token ni contraseña**.
+- «Reenviar la misma operación (misma clave y cuerpo)» en la pantalla de venta registrada (P10, devuelve 200 con la venta existente).
 - «Reutilizar la clave anterior con otro vehículo» (P11, devuelve 409).
 - «Invalidar el token en memoria» (P08, la siguiente petición da 401 y se ve el flujo de sesión vencida).
 - «Confirmar venta» habilitado también para roles distintos de OPERADOR, para demostrar el 403 del backend (P13).
