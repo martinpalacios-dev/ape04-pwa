@@ -1,0 +1,22 @@
+{
+  "name": "ape04-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PWA móvil de registro de ventas (APE 04, UTA): único cliente que vende.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "iconos": "node scripts/generar-iconos.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5",
+    "vite": "^6.3.5",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

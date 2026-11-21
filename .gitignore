@@ -1,0 +1,16 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+
+# Variables locales (pueden cambiar por equipo)
+.env
+.env.*
+!.env.example
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
