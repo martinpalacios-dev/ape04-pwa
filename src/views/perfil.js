@@ -17,8 +17,12 @@ export function vistaPerfil({ alCerrarSesion, ventaEnCurso }) {
   const vence = sesion.expiraEn ? new Date(sesion.expiraEn) : null;
   const p2 = (n) => String(n).padStart(2, '0');
 
-  const instalar = pwa.puedeInstalar() ? boton('Instalar la aplicación', { variante: 'secundario', ico: 'descargar', bloque: true, onClick: () => pwa.instalar() })
-    : h('p', { class: 'texto-secundario', text: pwa.instalada() ? 'La aplicación ya está instalada en este dispositivo.' : 'Para instalarla, ábrala desde http://localhost:5174 con la versión compilada (npm run build y npm run preview).' });
+  // Dentro de la app instalada (ventana propia) no se ofrece instalar de nuevo.
+  const instalar = pwa.instalada()
+    ? h('p', { class: 'texto-secundario', text: '✓ Está usando la aplicación instalada en este dispositivo.' })
+    : pwa.puedeInstalar()
+      ? boton('Instalar la aplicación', { variante: 'secundario', ico: 'descargar', bloque: true, onClick: () => pwa.instalar() })
+      : h('p', { class: 'texto-secundario', text: 'Para instalarla, ábrala desde http://localhost:5174 con la versión compilada (npm run build y npm run preview).' });
 
   const salir = boton('Cerrar sesión', { variante: 'peligro', ico: 'salir', bloque: true, onClick: () => {
     if (!ventaEnCurso()) return alCerrarSesion();
