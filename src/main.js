@@ -188,7 +188,7 @@ function panelEvidencia() {
   pintarTabla();
 
   return h('details', { class: 'panel-evidencia' },
-    h('summary', {}, icono('actividad'), h('span', { text: 'Actividad HTTP (modo evidencia)' })),
+    h('summary', { 'aria-label': 'Actividad HTTP (modo evidencia)', title: 'Actividad HTTP (modo evidencia)' }, icono('actividad'), h('span', { text: 'Actividad HTTP (modo evidencia)' })),
     h('div', { class: 'ev-cuerpo' },
       h('p', { class: 'texto-secundario', text: 'Método, ruta, código, milisegundos e Idempotency-Key de cada petición. Nunca se muestran el token ni la contraseña.' }),
       h('div', { class: 'ev-acciones' },
